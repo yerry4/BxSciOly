@@ -1,0 +1,60 @@
+{# Season results, used on Our Team and About. To add a season, put a new row at the top.
+   Every place here comes from duosmium.org #}
+{% set seasons = [
+    ('2026', 'Won Regionals and took second',          'Team B 1st, Team A 2nd, Team C 5th, out of 31 teams', '12th', 'of 60'),
+    ('2025', 'Won Regionals and took second',          'Team A 1st, Team B 2nd, Team C 4th, out of 34 teams', '19th', 'of 60'),
+    ('2024', 'Won Regionals',                          'Team A 1st, Team B 4th, Team C 5th, out of 30 teams', '12th', 'of 59'),
+    ('2023', 'Second at Regionals',                    'Team A 2nd, Team B 5th, Team C 7th, out of 24 teams', '13th', 'of 60'),
+    ('2022', 'Second at Regionals',                    'Team A 2nd, Team B 4th, Team C 7th, out of 23 teams', '15th', 'of 60'),
+    ('2021', 'Won Regionals, and our best States yet', 'Team A 1st, Team C 6th, Team B 9th, out of 17 teams', '11th', 'of 68'),
+    ('2020', 'Third at Regionals',                     'Team A 3rd, Team B 7th, Team C 10th, out of 28 teams', '', 'States cancelled'),
+    ('2019', 'Ninth in the whole city',                'Team A 9th, Team B 28th, out of 71 teams', '47th', 'of 56'),
+    ('2018', 'Our first trip to States',               '', '40th', 'of 55')
+] %}
+<style>
+    .results { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; align-items: start; color: #1c1c1c; }
+    .results figure { margin: 0; position: sticky; top: 110px; }
+    .results figure img { display: block; width: 100%; height: auto; }
+    .results figcaption { margin-top: 10px; font-size: 0.9rem; color: #5c5c5c; }
+    .results ol { list-style: none; margin: 0; padding: 0; }
+    .results li { display: grid; grid-template-columns: 92px 1fr auto; gap: 20px; align-items: baseline; padding: 20px 0; border-top: 1px solid #d4d4d4; }
+    .results li:first-child { border-top: 0; padding-top: 0; }
+    .results .yr, .results .st strong { font-family: 'Anton', sans-serif; font-weight: 400; font-size: 2rem; line-height: 1; }
+    .results p { margin: 0; }
+    .results .what { font-size: 1.1rem; font-weight: 600; line-height: 1.35; }
+    .results .who { margin-top: 4px; font-size: 0.95rem; line-height: 1.5; color: #5c5c5c; }
+    .results .who span { white-space: nowrap; }
+    .results .st { text-align: right; font-size: 0.9rem; color: #5c5c5c; white-space: nowrap; }
+    .results .st strong { display: block; margin-bottom: 5px; color: #1c1c1c; }
+    .results .before { padding-top: 20px; border-top: 1px solid #d4d4d4; font-size: 0.95rem; line-height: 1.6; color: #5c5c5c; }
+    .results .before a { color: #1c1c1c; text-decoration: underline; text-underline-offset: 3px; }
+    @media (max-width: 900px) {
+        .results { grid-template-columns: 1fr; gap: 36px; }
+        .results figure { position: static; }
+        .results figure img { aspect-ratio: 1; object-fit: cover; object-position: 50% 20%; }
+    }
+    @media (max-width: 560px) {
+        .results li { grid-template-columns: 62px 1fr auto; gap: 12px; padding: 18px 0; }
+        .results .yr, .results .st strong { font-size: 1.5rem; }
+        .results .what { font-size: 1rem; }
+        .results .who { font-size: 0.88rem; }
+    }
+</style>
+<div class="results">
+    <figure>
+        <img loading="lazy" src="/static/images/regionals-2026.webp" alt="A team member holding the first place trophy overhead, surrounded by teammates wearing medals" width="1100" height="1362">
+        <figcaption>Regionals, January 2026</figcaption>
+    </figure>
+    <div>
+        <ol>
+            {% for year, what, who, state, field in seasons %}
+            <li>
+                <span class="yr">{{ year }}</span>
+                <div><p class="what">{{ what }}</p>{% if who %}<p class="who">{% for part in who.split(', ') %}<span>{{ part }}{{ ',' if not loop.last }}</span> {% endfor %}</p>{% endif %}</div>
+                <p class="st">{% if state %}<strong>{{ state }}</strong>{% endif %}{{ field }}{{ ' at States' if state }}</p>
+            </li>
+            {% endfor %}
+        </ol>
+        <p class="before">Before 2018 we hadn't made it past Regionals. Our best finish in those years was 13th, in 2012. You can look up every result on <a href="https://www.duosmium.org/results/school/Bronx_High_School_of_Science_(Bronx%2C_NY)/" target="_blank" rel="noopener">Duosmium</a>.</p>
+    </div>
+</div>

@@ -347,7 +347,7 @@
     position: fixed;
     inset: 0;
     background: #F0F3F8;
-    z-index: 900;
+    z-index: 1001; /* above the site header, so the back button is reachable */
     display: none;
     flex-direction: column;
     overflow-y: auto;
@@ -452,7 +452,7 @@
     display: none;
     align-items: center;
     justify-content: center;
-    z-index: 999;
+    z-index: 1002;
     padding: 30px;
   }
 
@@ -511,7 +511,7 @@
 
   <div class="mark">Bx<span>Sci</span>Oly</div>
   <div class="side-label left"><span class="small">Team Archive</span><span class="big">Select an Album</span></div>
-  <div class="side-label right"><span class="small">Since 2012</span><span class="big">Bronx Science</span></div>
+  <div class="side-label right"><span class="small">Since 2010</span><span class="big">Bronx Science</span></div>
   <div class="hero-content">
     <span class="hero-eyebrow">
       <svg class="icon-motif" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg>
@@ -640,7 +640,7 @@ seasons.forEach(season => {
       <img src="${album.cover}" alt="${album.title}" loading="lazy" decoding="async" fetchpriority="low">
       <div class="info">
         <span class="date">${album.date}</span>
-        <h3>${album.title}</h3>
+        <h3${album.title === "StuySO" ? ' style="text-transform:none"' : ""}>${album.title}</h3>
       </div>
     `;
     card.addEventListener("click", () => openAlbum(album._index));
@@ -662,6 +662,7 @@ let currentAlbum = null;
 function openAlbum(index) {
   currentAlbum = albums[index];
   albumViewTitle.textContent = currentAlbum.title;
+  albumViewTitle.style.textTransform = currentAlbum.title === "StuySO" ? "none" : "";  // keep the StuySO spelling
   albumViewMeta.textContent = `${currentAlbum.date} · ${currentAlbum.photos.length} photos`;
   albumPhotoGrid.innerHTML = "";
 

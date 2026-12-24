@@ -287,6 +287,26 @@
             .dropdown-submenu.submenu-open:hover > .dropdown-submenu-content {
                 display: block;
             }
+
+            /* Slim header on phones: small logo, one row of links, menus open below the bar */
+            header { padding: 8px 0 6px; }
+            .logo img { height: 34px; margin-right: 10px; }
+            .logo h2 { font-size: 1.35rem; }
+            header nav ul { margin-top: 4px; flex-wrap: nowrap; }
+            header nav ul li { margin: 0; }
+            header nav ul li > a { padding: 9px 2.2vw; font-size: min(0.95rem, 3.9vw); white-space: nowrap; }
+            header nav ul li > a > i:first-child { display: none; }
+            header .dropdown { position: static; }
+            header .dropdown-content {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                width: auto;
+                border-radius: 0 0 14px 14px;
+                background: #1a2747;
+                text-align: left;
+            }
         }
     </style>
 

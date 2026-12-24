@@ -44,6 +44,13 @@
 
     .hero-heading{filter:drop-shadow(0 2px 14px rgba(0,0,0,0.55))}
 
+    /* phones: the 3D model sits below the text instead of behind it */
+    @media(max-width:767px){
+        .hero-section > .relative{padding-top:2.5rem;padding-bottom:370px;align-items:flex-start}
+        .hero-scrim{display:none}
+        .hero-fade{height:80px}
+        .event-card .flex{flex-wrap:wrap}
+    }
     @media(prefers-reduced-motion:reduce){
         .reveal{animation:none;opacity:1;transform:none}
         .event-card{opacity:1;transform:none}
@@ -69,7 +76,7 @@
                     <span class="text-white font-bold text-4xl sm:text-5xl lg:text-6xl block mt-1 reveal reveal-d2">Events</span>
                 </h1>
                 <p class="text-slate-300/90 text-base sm:text-lg leading-relaxed mb-8 max-w-md reveal reveal-d2">
-                    From circuits and heat flow to 3D engineering design, put the laws of physics to work.
+                    From circuits to heat flow, put the laws of physics to work.
                 </p>
                 <a href="#events" class="btn-hero inline-flex items-center gap-2 px-6 py-3 rounded-lg text-sm reveal reveal-d2">
                     View All Events <i class="fa-solid fa-arrow-down text-xs"></i>
@@ -85,8 +92,8 @@
     <section id="events" class="pt-12 pb-24" style="background:radial-gradient(ellipse at 30% 0%,rgba(249,115,22,0.06) 0%,transparent 50%),#f8f9ff">
         <div class="max-w-7xl mx-auto px-6">
             <div class="text-center mb-12">
-                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-800 mb-2">3 Competitive Events</h2>
-                <p class="text-slate-500 text-base max-w-md mx-auto">The Physics &amp; Design subject area covers electricity, heat and energy, and computer-aided engineering design.</p>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-800 mb-2">2 Competitive Events</h2>
+                <p class="text-slate-500 text-base max-w-md mx-auto">The Physics &amp; Design subject area covers electricity, heat, and energy.</p>
             </div>
             <div class="grid grid-cols-1 gap-6 items-start max-w-3xl mx-auto" id="cardsGrid"></div>
         </div>
@@ -99,246 +106,10 @@
     <script type="importmap">
     {"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
     </script>
+    <!-- 3D model: see public/static/js/hero3d.js -->
     <script type="module">
-        import * as THREE from 'three';
-        import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-
-        const heroSection = document.getElementById('heroSection');
-        const canvas = document.getElementById('phys-canvas');
-
-        // Lighter settings on phones / low-power machines
-        const LOW = /Android|iPhone|iPad|iPod|Mobi/i.test(navigator.userAgent) || (navigator.hardwareConcurrency || 4) <= 4 || (navigator.deviceMemory || 4) <= 4;
-        const SEG = LOW ? 24 : 48;
-
-        const scene = new THREE.Scene();
-        scene.background = null;
-        const camera = new THREE.PerspectiveCamera(32, heroSection.offsetWidth / Math.max(1, heroSection.offsetHeight), 0.1, 100);
-        camera.position.set(1.8, 0.3, 9);
-
-        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-        renderer.setSize(heroSection.offsetWidth, heroSection.offsetHeight);
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-        renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        renderer.toneMappingExposure = 1.15;
-        renderer.setClearColor(0x000000, 0);
-
-        // Reflections for the chrome / copper
-        const pmrem = new THREE.PMREMGenerator(renderer);
-        scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-        pmrem.dispose();
-
-        const keyLight = new THREE.DirectionalLight(0xfff1de, 2.0); keyLight.position.set(-5, 5, 5); scene.add(keyLight);
-        const fillLight = new THREE.DirectionalLight(0xe6f0ff, 0.8); fillLight.position.set(5, -2, 4); scene.add(fillLight);
-        const rimLight = new THREE.DirectionalLight(0xfb923c, 1.6); rimLight.position.set(2, 3, -6); scene.add(rimLight);
-        scene.add(new THREE.AmbientLight(0xffffff, 0.25));
-
-        // soft round sprite used for glows, trails and dust
-        const dotSprite = (() => {
-            const c = document.createElement('canvas'); c.width = c.height = 64;
-            const x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
-            g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.3, 'rgba(255,255,255,0.55)'); g.addColorStop(1, 'rgba(255,255,255,0)');
-            x.fillStyle = g; x.fillRect(0, 0, 64, 64);
-            return new THREE.CanvasTexture(c);
-        })();
-
-        // ---------- everything for the pendulum lives in one group ----------
-        const rig = new THREE.Group();
-        scene.add(rig);
-
-        const copper = new THREE.MeshPhysicalMaterial({ color: 0xe9873a, metalness: 0.95, roughness: 0.22, clearcoat: 0.6, envMapIntensity: 1.3 });
-        const chrome = new THREE.MeshPhysicalMaterial({ color: 0xf4f7fb, metalness: 0.9, roughness: 0.14, clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 2.6, emissive: 0xff8a1f, emissiveIntensity: 0.1 });
-
-        // ----- engineering dial behind the pendulum (the "design" half) -----
-        const DIAL_R = 3.3, DIAL_Z = -0.3;
-        const dialMat = new THREE.MeshBasicMaterial({ color: 0xfb923c, transparent: true, opacity: 0.42 });
-        const dialOuter = new THREE.Mesh(new THREE.TorusGeometry(DIAL_R, 0.014, 8, 180), dialMat);
-        const dialInner = new THREE.Mesh(new THREE.TorusGeometry(1.6, 0.008, 8, 120), dialMat.clone());
-        dialInner.material.opacity = 0.2;
-        dialOuter.position.z = dialInner.position.z = DIAL_Z;
-        const tickPts = [];
-        for (let deg = 0; deg < 360; deg += 5) {
-            const a = deg * Math.PI / 180, r1 = DIAL_R + 0.02, r2 = DIAL_R + (deg % 45 === 0 ? 0.34 : deg % 15 === 0 ? 0.2 : 0.1);
-            tickPts.push(r1 * Math.sin(a), -r1 * Math.cos(a), 0, r2 * Math.sin(a), -r2 * Math.cos(a), 0);
-        }
-        const tickGeo = new THREE.BufferGeometry();
-        tickGeo.setAttribute('position', new THREE.Float32BufferAttribute(tickPts, 3));
-        const ticks = new THREE.LineSegments(tickGeo, new THREE.LineBasicMaterial({ color: 0xfdba74, transparent: true, opacity: 0.5 }));
-        ticks.position.z = DIAL_Z;
-        const crossGeo = new THREE.BufferGeometry();
-        crossGeo.setAttribute('position', new THREE.Float32BufferAttribute([-DIAL_R, 0, 0, DIAL_R, 0, 0, 0, -DIAL_R, 0, 0, DIAL_R, 0], 3));
-        const cross = new THREE.LineSegments(crossGeo, new THREE.LineBasicMaterial({ color: 0xfb923c, transparent: true, opacity: 0.16 }));
-        cross.position.z = DIAL_Z;
-        rig.add(dialOuter, dialInner, ticks, cross);
-
-        // ----- the real pendulum (copper arms, chrome bobs) -----
-        const L1 = 1.6, L2 = 1.6, G = 11;
-        const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.3, 40), copper);
-        hub.rotation.x = Math.PI / 2; rig.add(hub);
-        const hubCap = new THREE.Mesh(new THREE.SphereGeometry(0.1, 24, 24), chrome);
-        hubCap.position.z = 0.16; rig.add(hubCap);
-
-        const armGeo = new THREE.CylinderGeometry(0.055, 0.055, 1, 16);
-        const arm1 = new THREE.Mesh(armGeo, copper), arm2 = new THREE.Mesh(armGeo, copper);
-        const bob1 = new THREE.Mesh(new THREE.SphereGeometry(0.27, SEG, SEG), chrome);
-        const bob2 = new THREE.Mesh(new THREE.SphereGeometry(0.34, SEG, SEG), chrome);
-        const joint = new THREE.Mesh(new THREE.SphereGeometry(0.1, 20, 20), copper);
-        rig.add(arm1, arm2, bob1, bob2, joint);
-
-        const halo = (color, size, opacity) => {
-            const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: dotSprite, color, transparent: true, opacity, depthWrite: false, blending: THREE.AdditiveBlending }));
-            sp.scale.set(size, size, 1); return sp;
-        };
-        const haloA = halo(0xffa23a, 1.9, 0.75); rig.add(haloA);
-
-        // ----- the "ghost" pendulum: starts a hair away from the first one -----
-        const ghostArmMat = new THREE.MeshBasicMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.5 });
-        const ghostBobMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x38bdf8, emissiveIntensity: 0.9, roughness: 0.3, metalness: 0.2 });
-        const gArmGeo = new THREE.CylinderGeometry(0.022, 0.022, 1, 8);
-        const garm1 = new THREE.Mesh(gArmGeo, ghostArmMat), garm2 = new THREE.Mesh(gArmGeo, ghostArmMat);
-        const gbob1 = new THREE.Mesh(new THREE.SphereGeometry(0.1, 20, 20), ghostBobMat);
-        const gbob2 = new THREE.Mesh(new THREE.SphereGeometry(0.15, 24, 24), ghostBobMat);
-        const haloB = halo(0x38bdf8, 1.2, 0.65);
-        [garm1, garm2, gbob1, gbob2, haloB].forEach(m => { m.position.z = 0.02; rig.add(m); });
-
-        // ----- glowing light trails (newest point first, older points fade out) -----
-        const TRAIL_N = LOW ? 700 : 1500;
-        function makeTrail(r, g, b, z) {
-            const pos = new Float32Array(TRAIL_N * 3), col = new Float32Array(TRAIL_N * 3);
-            for (let i = 0; i < TRAIL_N; i++) {
-                const f = Math.pow(1 - i / TRAIL_N, 1.7);
-                col[i * 3] = r * f; col[i * 3 + 1] = g * f; col[i * 3 + 2] = b * f;
-                pos[i * 3 + 2] = z;
-            }
-            const geo = new THREE.BufferGeometry();
-            geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-            geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
-            const pts = new THREE.Points(geo, new THREE.PointsMaterial({ size: 0.17, map: dotSprite, vertexColors: true, transparent: true, opacity: 0.32, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true }));
-            pts.frustumCulled = false; rig.add(pts);
-            return { pos, geo, z, init: false,
-                push(x, y) {
-                    if (!this.init) { for (let i = 0; i < TRAIL_N; i++) { pos[i * 3] = x; pos[i * 3 + 1] = y; } this.init = true; }
-                    pos.copyWithin(3, 0, (TRAIL_N - 1) * 3);
-                    pos[0] = x; pos[1] = y; pos[2] = this.z;
-                } };
-        }
-        const trailA = makeTrail(1.0, 0.48, 0.06, 0.0);
-        const trailB = makeTrail(0.08, 0.5, 1.0, -0.04);
-
-        // ----- double-pendulum physics (RK4) -----
-        function deriv(s) {
-            const [t1, t2, w1, w2] = s, d = t1 - t2, den = 2 + 1 - Math.cos(2 * d);   // m1 = m2 = 1
-            const a1 = (-G * 3 * Math.sin(t1) - G * Math.sin(t1 - 2 * t2) - 2 * Math.sin(d) * (w2 * w2 * L2 + w1 * w1 * L1 * Math.cos(d))) / (L1 * den);
-            const a2 = (2 * Math.sin(d) * (w1 * w1 * L1 * 2 + G * 2 * Math.cos(t1) + w2 * w2 * L2 * Math.cos(d))) / (L2 * den);
-            return [w1, w2, a1, a2];
-        }
-        function rk4(s, h) {
-            const add = (a, b, k) => a.map((v, i) => v + b[i] * k);
-            const k1 = deriv(s), k2 = deriv(add(s, k1, h / 2)), k3 = deriv(add(s, k2, h / 2)), k4 = deriv(add(s, k3, h));
-            return s.map((v, i) => v + (h / 6) * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]));
-        }
-        let stA = [2.15, 2.55, 0, 0];
-        let stB = [2.15 + 0.003, 2.55, 0, 0];     // almost identical start: the paths drift apart (chaos)
-        const XY = s => { const x1 = L1 * Math.sin(s[0]), y1 = -L1 * Math.cos(s[0]); return [x1, y1, x1 + L2 * Math.sin(s[1]), y1 - L2 * Math.cos(s[1])]; };
-
-        const UP = new THREE.Vector3(0, 1, 0), _d = new THREE.Vector3(), _a = new THREE.Vector3(), _b = new THREE.Vector3();
-        function setCylinder(mesh, a, b) {
-            _d.subVectors(b, a);
-            const len = _d.length();
-            mesh.position.copy(a).addScaledVector(_d, 0.5);
-            mesh.scale.set(1, len, 1);
-            mesh.quaternion.setFromUnitVectors(UP, _d.normalize());
-        }
-        function pose(sA, sB) {
-            let [x1, y1, x2, y2] = XY(sA);
-            _a.set(0, 0, 0); _b.set(x1, y1, 0); setCylinder(arm1, _a, _b);
-            _a.set(x1, y1, 0); _b.set(x2, y2, 0); setCylinder(arm2, _a, _b);
-            bob1.position.set(x1, y1, 0); joint.position.set(x1, y1, 0.12); bob2.position.set(x2, y2, 0); haloA.position.set(x2, y2, 0);
-            [x1, y1, x2, y2] = XY(sB);
-            _a.set(0, 0, 0.02); _b.set(x1, y1, 0.02); setCylinder(garm1, _a, _b);
-            _a.set(x1, y1, 0.02); _b.set(x2, y2, 0.02); setCylinder(garm2, _a, _b);
-            gbob1.position.set(x1, y1, 0.02); gbob2.position.set(x2, y2, 0.02); haloB.position.set(x2, y2, 0.02);
-        }
-        pose(stA, stB);
-
-        rig.position.set(3.5, 0.35, 0);
-
-        // ---------- floating spark dust ----------
-        const P = LOW ? 28 : 60;
-        const pPos = new Float32Array(P * 3), pData = [];
-        for (let i = 0; i < P; i++) pData.push({ a: Math.random() * 6.283, r: 2.6 + Math.random() * 3.2, h: (Math.random() - 0.5) * 6.2, s: 0.0015 + Math.random() * 0.004, fs: 0.0005 + Math.random() * 0.0015, fa: 0.1 + Math.random() * 0.3 });
-        const pGeo = new THREE.BufferGeometry();
-        pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
-        const dust = new THREE.Points(pGeo, new THREE.PointsMaterial({ color: 0xfdba74, size: 0.11, map: dotSprite, transparent: true, opacity: 0.7, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true }));
-        scene.add(dust);
-
-        // ---------- animation ----------
-        let heroVisible = true, tabVisible = true;
-        new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; }, { threshold: 0 }).observe(heroSection);
-        document.addEventListener('visibilitychange', () => { tabVisible = !document.hidden; });
-
-        let mouseX = 0, mouseY = 0, smoothMX = 0, smoothMY = 0;
-        heroSection.addEventListener('mousemove', e => {
-            const r = heroSection.getBoundingClientRect();
-            mouseX = ((e.clientX - r.left) / r.width - 0.5) * 2;
-            mouseY = ((e.clientY - r.top) / r.height - 0.5) * 2;
-        }, { passive: true });
-
-        const FINAL_SCALE = 0.5;
-        const H = 1 / 240;              // physics time step
-        const t0 = performance.now();
-        let last = t0, acc = 0;
-
-        function animate() {
-            requestAnimationFrame(animate);
-            const now = performance.now();
-            if (!heroVisible || !tabVisible) { last = now; return; }
-            const dt = Math.min(0.05, (now - last) / 1000); last = now;
-            const elapsed = (now - t0) / 1000;
-
-            // intro
-            let s = FINAL_SCALE;
-            if (elapsed < 1.5) s = (1 - Math.pow(1 - elapsed / 1.5, 3)) * FINAL_SCALE;
-            rig.scale.setScalar(s);
-
-            // physics: several small steps per frame, leaving a trail point at each step
-            acc += dt;
-            let steps = 0;
-            while (acc >= H && steps < 16) {
-                stA = rk4(stA, H); stB = rk4(stB, H);
-                const a = XY(stA), b = XY(stB);
-                trailA.push(a[2], a[3]); trailB.push(b[2], b[3]);
-                acc -= H; steps++;
-            }
-            if (steps === 16) acc = 0;
-            pose(stA, stB);
-            trailA.geo.attributes.position.needsUpdate = true;
-            trailB.geo.attributes.position.needsUpdate = true;
-
-            // gentle camera-angle drift + mouse parallax
-            smoothMX += (mouseX * 0.3 - smoothMX) * 0.04;
-            smoothMY += (mouseY * 0.1 - smoothMY) * 0.04;
-            rig.rotation.y = 0.22 + Math.sin(elapsed * 0.25) * 0.14 + smoothMX;
-            rig.rotation.x = -0.04 + smoothMY;
-            rig.position.y = 0.35 + Math.sin(now * 0.0007) * 0.05;
-
-            // dust
-            for (let i = 0; i < P; i++) {
-                const d = pData[i]; d.a += d.s;
-                pPos[i * 3]     = d.r * Math.cos(d.a) + 3.5;
-                pPos[i * 3 + 1] = d.h + Math.sin(now * d.fs) * d.fa;
-                pPos[i * 3 + 2] = d.r * Math.sin(d.a) * 0.8;
-            }
-            pGeo.attributes.position.needsUpdate = true;
-
-            renderer.render(scene, camera);
-        }
-        animate();
-
-        window.addEventListener('resize', () => {
-            const w = heroSection.offsetWidth, h = Math.max(1, heroSection.offsetHeight);
-            camera.aspect = w / h; camera.updateProjectionMatrix();
-            renderer.setSize(w, h);
-        });
+        import { startHero } from "{{ url_for('static', filename='js/hero3d.js') }}";
+        startHero('engine');
     </script>
 
     <!-- UI + EVENT DATA -->
@@ -351,9 +122,6 @@
             { name: 'Thermodynamics', type: 'Physics', teamSize: 2,
               desc: 'Explore how heat and energy move through matter, from temperature and phase changes to the laws of thermodynamics.',
               learn: ['Heat, temperature, and thermal equilibrium', 'Conduction, convection, and radiation', 'Specific heat, calorimetry, and phase changes'] },
-            { name: 'Engineering CAD', type: 'Design', teamSize: 2,
-              desc: 'Model parts and assemblies in 3D design software, then answer questions that show you can read, design, and fix engineering drawings.',
-              learn: ['3D modeling in CAD software like Onshape', 'Reading engineering drawings and dimensions', 'Building assemblies and checking that parts fit'] },
         ];
 
         const grid = document.getElementById('cardsGrid');

@@ -584,6 +584,410 @@
     ]
   },
   {
+    "season": "2026-27",
+    "title": "StuySO",
+    "date": "December 2026",
+    "category": "competitions",
+    "cover": "/static/gallery/competitions/2026-27/StuySO/cover.jpg",
+    "photos": [
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_01.jpg",
+        "caption": "StuySO 01",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_02.jpg",
+        "caption": "StuySO 02",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_03.jpg",
+        "caption": "StuySO 03",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_04.jpg",
+        "caption": "StuySO 04",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_05.jpg",
+        "caption": "StuySO 05",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_06.jpg",
+        "caption": "StuySO 06",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_07.jpg",
+        "caption": "StuySO 07",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_08.jpg",
+        "caption": "StuySO 08",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_09.jpg",
+        "caption": "StuySO 09",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_10.jpg",
+        "caption": "StuySO 10",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_11.jpg",
+        "caption": "StuySO 11",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_12.jpg",
+        "caption": "StuySO 12",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_13.jpg",
+        "caption": "StuySO 13",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_14.jpg",
+        "caption": "StuySO 14",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_15.jpg",
+        "caption": "StuySO 15",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_16.jpg",
+        "caption": "StuySO 16",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_17.jpg",
+        "caption": "StuySO 17",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_18.jpg",
+        "caption": "StuySO 18",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_19.jpg",
+        "caption": "StuySO 19",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_20.jpg",
+        "caption": "StuySO 20",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_21.jpg",
+        "caption": "StuySO 21",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_22.jpg",
+        "caption": "StuySO 22",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_23.jpg",
+        "caption": "StuySO 23",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_24.jpg",
+        "caption": "StuySO 24",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_25.jpg",
+        "caption": "StuySO 25",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_26.jpg",
+        "caption": "StuySO 26",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_27.jpg",
+        "caption": "StuySO 27",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_28.jpg",
+        "caption": "StuySO 28",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_29.jpg",
+        "caption": "StuySO 29",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_30.jpg",
+        "caption": "StuySO 30",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_31.jpg",
+        "caption": "StuySO 31",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_32.jpg",
+        "caption": "StuySO 32",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_33.jpg",
+        "caption": "StuySO 33",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_34.jpg",
+        "caption": "StuySO 34",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_35.jpg",
+        "caption": "StuySO 35",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_36.jpg",
+        "caption": "StuySO 36",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_37.jpg",
+        "caption": "StuySO 37",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_38.jpg",
+        "caption": "StuySO 38",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_39.jpg",
+        "caption": "StuySO 39",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_40.jpg",
+        "caption": "StuySO 40",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_41.jpg",
+        "caption": "StuySO 41",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_42.jpg",
+        "caption": "StuySO 42",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_43.jpg",
+        "caption": "StuySO 43",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_44.jpg",
+        "caption": "StuySO 44",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_45.jpg",
+        "caption": "StuySO 45",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_46.jpg",
+        "caption": "StuySO 46",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_47.jpg",
+        "caption": "StuySO 47",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_48.jpg",
+        "caption": "StuySO 48",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_49.jpg",
+        "caption": "StuySO 49",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_50.jpg",
+        "caption": "StuySO 50",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_51.jpg",
+        "caption": "StuySO 51",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_52.jpg",
+        "caption": "StuySO 52",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_53.jpg",
+        "caption": "StuySO 53",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_54.jpg",
+        "caption": "StuySO 54",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_55.jpg",
+        "caption": "StuySO 55",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_56.jpg",
+        "caption": "StuySO 56",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_57.jpg",
+        "caption": "StuySO 57",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_58.jpg",
+        "caption": "StuySO 58",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_59.jpg",
+        "caption": "StuySO 59",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_60.jpg",
+        "caption": "StuySO 60",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_61.jpg",
+        "caption": "StuySO 61",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_62.jpg",
+        "caption": "StuySO 62",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_63.jpg",
+        "caption": "StuySO 63",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_64.jpg",
+        "caption": "StuySO 64",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_65.jpg",
+        "caption": "StuySO 65",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_66.jpg",
+        "caption": "StuySO 66",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_67.jpg",
+        "caption": "StuySO 67",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_68.jpg",
+        "caption": "StuySO 68",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_69.jpg",
+        "caption": "StuySO 69",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_70.jpg",
+        "caption": "StuySO 70",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_71.jpg",
+        "caption": "StuySO 71",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_72.jpg",
+        "caption": "StuySO 72",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_73.jpg",
+        "caption": "StuySO 73",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_74.jpg",
+        "caption": "StuySO 74",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_75.jpg",
+        "caption": "StuySO 75",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_76.jpg",
+        "caption": "StuySO 76",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_77.jpg",
+        "caption": "StuySO 77",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/StuySO_78.jpg",
+        "caption": "StuySO 78",
+        "type": "image"
+      },
+      {
+        "src": "/static/gallery/competitions/2026-27/StuySO/cover.jpg",
+        "caption": "cover",
+        "type": "image"
+      }
+    ]
+  },
+  {
     "season": "2025-26",
     "title": "South Windsor",
     "date": "December 2025",
